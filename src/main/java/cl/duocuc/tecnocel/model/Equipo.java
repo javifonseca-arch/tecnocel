@@ -1,6 +1,6 @@
 package cl.duocuc.tecnocel.model;
 
-import cl.duoc.tecnocel.model.Estado;
+import cl.duocuc.tecnocel.model.Estado;
 
 import java.time.Year;
 

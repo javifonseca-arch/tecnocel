@@ -1,16 +1,127 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duocuc.tecnocel.controller.MainController">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duocuc.tecnocel.controller.MainController"
+      spacing="12" prefWidth="1180" prefHeight="700" style="-fx-font-size: 13px;">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets top="16" right="16" bottom="16" left="16"/>
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <Label text="TecnoCel — Servicio Técnico de Celulares" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <VBox spacing="10" prefWidth="360" minWidth="360">
+            <Label text="Datos del cliente" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="118"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRut" promptText="12345678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombreCliente" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos generales del equipo" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="118"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="IMEI" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtImei" promptText="15 dígitos" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Marca" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Modelo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtModelo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Año" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAnioFabricacion" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Falla" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtFalla" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos del smartphone"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="118"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Almacenamiento (GB)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbAlmacenamiento" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Sistema operativo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbSistemaOperativo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos del teléfono básico"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="118"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Teclado" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTeclado" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Cantidad de SIM" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbCantidadSim" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                        prefWidth="130" onAction="#onRegistrar"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <CheckBox fx:id="chkSoloPendientes" text="Mostrar solo equipos no entregados" onAction="#onFiltrar"/>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="105"/>
+                    <TableColumn fx:id="colImei" text="IMEI" prefWidth="125"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="80"/>
+                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="85"/>
+                    <TableColumn fx:id="colAnioFabricacion" text="Año" prefWidth="55"/>
+                    <TableColumn fx:id="colCliente" text="RUT cliente" prefWidth="95"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+                    <TableColumn fx:id="colCosto" text="Costo estimado" prefWidth="110"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Avanzar estado" onAction="#onAvanzarEstado"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
 </VBox>

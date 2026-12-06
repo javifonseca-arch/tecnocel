@@ -1,4 +1,4 @@
-package cl.duoc.tecnocel.model;
+package cl.duocuc.tecnocel.model;
 
 public class Estado {
 
@@ -8,10 +8,10 @@ public class Estado {
     public static final String LISTO = "Listo";
     public static final String ENTREGADO = "Entregado";
 
-    // Atributo
+
     private String nombre;
 
-    // Constructor
+
     public Estado(String nombre) {
         setNombre(nombre);
     }
@@ -21,7 +21,7 @@ public class Estado {
     }
 
     private void setNombre(String nombre) {
-        // Validaciones
+
         if (nombre == null){
             throw new IllegalArgumentException("El estado no puede ser nulo");
         }
@@ -32,7 +32,7 @@ public class Estado {
         this.nombre = nombre;
     }
 
-    // Devuelve el estado que sigue (null si ya fue entregado)
+
     public Estado siguiente() {
         if (nombre.equals(RECIBIDO)){
             return new Estado(EN_DIAGNOSTICO);
