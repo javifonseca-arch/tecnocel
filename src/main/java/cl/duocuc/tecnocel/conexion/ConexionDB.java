@@ -7,9 +7,9 @@ import java.sql.SQLException;
 
 public class ConexionDB {
 
-    private static final String URL = "";
-    private static final String USUARIO = "";
-    private static final String CLAVE = "";
+    private static final String URL = "jdbc:mysql://127.0.0.1:3306/tecnocel";
+    private static final String USUARIO = "root";
+    private static final String CLAVE = "1234";
 
     private ConexionDB() {
     }
