@@ -22,7 +22,10 @@
     </padding>
 
     <Label text="TecnoCel — Servicio Técnico de Celulares" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-
+    <HBox spacing="12">
+        <Label fx:id="lblCantidad" style="-fx-font-weight: bold;"/>
+        <Label fx:id="lblTotal" style="-fx-font-weight: bold;"/>
+    </HBox>
     <HBox spacing="16" VBox.vgrow="ALWAYS">
 
         <VBox spacing="10" prefWidth="360" minWidth="360">

@@ -12,13 +12,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 import java.util.List;
 import java.util.Locale;
@@ -61,7 +55,8 @@ public class MainController {
     @FXML private TableColumn<Equipo, String> colCosto;
 
     @FXML private Label lblMensaje;
-
+    @FXML private Label lblCantidad;
+    @FXML private Label lblTotal;
     private Equipo enEdicion;
 
     @FXML
@@ -133,6 +128,12 @@ public class MainController {
             mostrarError("Selecciona un equipo de la tabla para editar.");
             return;
         }
+        try {
+            seleccionado.validarModificable();
+        } catch (IllegalStateException e) {
+            mostrarError(e.getMessage());
+            return;
+        }
         enEdicion = seleccionado;
         txtRut.setText(seleccionado.getCliente().getRut());
         txtNombreCliente.setText(seleccionado.getCliente().getNombre());
@@ -191,15 +192,26 @@ public class MainController {
             return;
         }
         try {
+            seleccionado.validarModificable();
+            if (!confirmar("¿Eliminar " + describir(seleccionado) + "?")) {
+                return;
+            }
             dao.eliminar(seleccionado.getId());
             if (enEdicion != null && enEdicion.getId() == seleccionado.getId()) {
                 limpiarFormulario();
             }
             cargarTabla();
             mostrarExito(describir(seleccionado) + " eliminado correctamente.");
+        } catch (IllegalStateException e) {
+            mostrarError(e.getMessage());
         } catch (PersistenciaException e) {
             mostrarError(e.getMessage());
         }
+    }
+
+    private boolean confirmar(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, mensaje, ButtonType.YES, ButtonType.NO);
+        return alerta.showAndWait().orElse(ButtonType.NO) == ButtonType.YES;
     }
 
     @FXML
@@ -210,16 +222,23 @@ public class MainController {
     private void cargarTabla() {
         try {
             List<Equipo> equipos = dao.obtenerTodos();
+            actualizarIndicadores(equipos);
             if (chkSoloPendientes.isSelected()) {
-                equipos = equipos.stream().filter(e -> !e.getEstado().getNombre().equals(Estado.ENTREGADO)).toList();
+                equipos = equipos.stream().filter(e -> !e.estaEntregado()).toList();
             }
             tabla.setItems(FXCollections.observableArrayList(equipos));
         } catch (PersistenciaException e) {
             tabla.getItems().clear();
+            lblCantidad.setText("Equipos registrados: 0");
+            lblTotal.setText("Suma de costos estimados: $0");
             mostrarError("Error al leer la información: " + e.getMessage());
         }
     }
-
+    private void actualizarIndicadores(List<Equipo> equipos) {
+        double total = equipos.stream().mapToDouble(Equipo::calcularCostoEstimado).sum();
+        lblCantidad.setText("Equipos registrados: " + equipos.size());
+        lblTotal.setText("Suma de costos estimados: " + formatearCosto(total));
+    }
     private void validarLimites(Equipo equipo, boolean validarCliente) throws PersistenciaException {
         if (validarCliente && dao.contarPorCliente(equipo.getCliente().getRut()) >= Cliente.MAX_EQUIPOS) {
             throw new IllegalStateException("El cliente ya tiene " + Cliente.MAX_EQUIPOS

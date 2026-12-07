@@ -41,7 +41,7 @@ public abstract class Equipo {
         return imei;
     }
 
-    public void setImei(String imei) {
+    private void setImei(String imei) {
         if (imei == null || !imei.trim().matches("\\d{15}")) {
             throw new IllegalArgumentException("El IMEI debe tener exactamente 15 dígitos.");
         }
@@ -113,6 +113,16 @@ public abstract class Equipo {
             throw new IllegalArgumentException("El equipo debe pertenecer a un cliente.");
         }
         this.cliente = cliente;
+    }
+    public boolean estaEntregado() {
+        return estado.getNombre().equals(Estado.ENTREGADO);
+    }
+
+    public void validarModificable() {
+        if (estaEntregado()) {
+            throw new IllegalStateException(
+                    "Un equipo en estado Entregado no puede editarse ni eliminarse.");
+        }
     }
 
     public void avanzarEstado() {

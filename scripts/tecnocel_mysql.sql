@@ -38,7 +38,7 @@ CREATE TABLE equipo (
                         CONSTRAINT uq_equipo_imei UNIQUE (imei),
                         CONSTRAINT fk_equipo_tipo FOREIGN KEY (id_tipo) REFERENCES tipo_equipo (id_tipo),
                         CONSTRAINT fk_equipo_cliente FOREIGN KEY (rut_cliente) REFERENCES cliente (rut),
-                        CONSTRAINT ck_equipo_anio CHECK (anio_fabricacion BETWEEN 2010 AND 2026),
+                        CONSTRAINT ck_equipo_anio CHECK (anio_fabricacion >= 2010),
                         CONSTRAINT ck_equipo_almacenamiento CHECK (almacenamiento_gb BETWEEN 32 AND 1024),
                         CONSTRAINT ck_equipo_cantidad_sim CHECK (cantidad_sim BETWEEN 1 AND 2)
 );
